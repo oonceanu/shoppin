@@ -1,5 +1,5 @@
-const CACHE = "shoppin-v6";
-const FILES = ["./", "index.html", "script.js", "style.css",
+const CACHE = "shoppin-v7";
+const FILES = ["./", "index.html",
                "manifest.json", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {

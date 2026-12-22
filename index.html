@@ -1,12 +1,13 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-
+<!DOCTYPE HTML>
 <html>
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Shopping List</title>
     <link rel="manifest" href="manifest.json">
     <style type="text/css" media="screen">
       html {
-	  --hue: 38deg;
+	  --hue: 200deg;
 	  --palette_90: oklch(99% 0.09 var(--hue));
 	  --palette_80: oklch(85% 0.19 var(--hue));
 	  --palette_70: oklch(77% 0.19 var(--hue));
@@ -17,17 +18,17 @@
 	  --palette_20: oklch(19% 0.19 var(--hue));
 	  --palette_10: oklch(12% 0.09 var(--hue));
 
-	  --col_60: var(--palette_90);
-	  --col_30: var(--palette_80);
+	  --col_60: var(--palette_10);
+	  --col_30: var(--palette_20);
 	  --col_30_vivid: var(--palette_50);
-	  --col_10: var(--palette_20);
-	  --col_10-mute: var(--palette_30);
+	  --col_10: var(--palette_80);
+	  --col_10-mute: var(--palette_70);
       }	  
       
       body {
 	  background-color: var(--col_60);
 	  color: var(--col_10);
-	  font-size: 3em;
+	  font-size: 1.2em;
 	  display: flex;
 	  flex-direction: column;
 	  justify-content: center;
@@ -47,6 +48,7 @@
 	  border-radius: 0.3em;
 	  border: none;
 	  font-size: 1em;
+	  color: var(--col_10-mute);
       }
 
       form {
@@ -59,6 +61,7 @@
 	  color: var(--col_10-mute);
 	  padding: 0.3em;
 	  border-radius: 0.3em;
+	  border-color: var(--col_10);
 	  margin-top: 0.5em;
       }
       
@@ -87,14 +90,24 @@
     </style>
   </head>
   <body>
+    <!-- <input type="range" min="0" max="360" id="hue-slider" /> -->
+    <span id="hue-val"></span>
     <form id="add_prod" onsubmit="return false;">
-      <input type = "text" placeholder="add..." />
+      <input id="add" type = "text" placeholder="add..." />
     </form>
     <div id=app> </div>
   </body>    
   <script type="text/javascript">
     app = document.querySelector("#app");
 
+
+    // hue_slider = document.querySelector("#hue-slider");
+    // hue_slider.oninput = e => {
+    // 	e.preventDefault();
+    // 	document.documentElement.style.setProperty("--hue", hue_slider.value + "deg");
+    // 	document.querySelector("#hue-val").textContent = hue_slider.value + "deg";
+    // };
+    
 
     const STORAGE_KEY = "SHOPPING_LIST_ITEMS";
     function save_items() {
@@ -108,7 +121,7 @@
     }
 
     function load_items() {
-	const state = JSON.parse(localStorage.getItem(STORAGE_KEY));
+	const state = JSON.parse(localStorage.getItem(STORAGE_KEY)) ?? {};
 	let list = document.createElement("ul");
 	for (const p in state){
 	    
@@ -151,7 +164,7 @@
 	app.appendChild(list);
     }
 
-    const add_elem = document.querySelector("input");
+    const add_elem = document.querySelector("#app");
     const add_new_prod = e => {
 	if (e.target.value == "") return;
 	const list = document.querySelector("ul");

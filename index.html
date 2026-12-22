@@ -19,6 +19,7 @@
 
 	  --col_60: var(--palette_90);
 	  --col_30: var(--palette_80);
+	  --col_30_vivid: var(--palette_50);
 	  --col_10: var(--palette_20);
 	  --col_10-mute: var(--palette_30);
       }	  
@@ -35,22 +36,30 @@
 	  margin: auto;
       }
 
+      #app {
+	  width: 100%;
+      }
+      
+      
       button {
 	  padding: 0.2em;
 	  background-color: var(--col_60);
-	  color: oklch(from var(--palette_20) l c calc(h + 180));
 	  border-radius: 0.3em;
 	  border: none;
 	  font-size: 1em;
+      }
+
+      form {
+	  margin:0;
       }
 
       input {
 	  font-size: 1em;
 	  background-color: var(--col_30);
 	  color: var(--col_10-mute);
-	  padding: 0.2em;
+	  padding: 0.3em;
 	  border-radius: 0.3em;
-	  margin-top: 0.3em;
+	  margin-top: 0.5em;
       }
       
       ul {
@@ -67,7 +76,7 @@
       }
 
       li.checked {
-	  color: var(--palette_50);
+	  color: var(--col_30_vivid);
 	  text-decoration-line: line-through;
 	  font-style: italic;
 	  order:1;

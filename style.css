@@ -69,8 +69,8 @@ li.checked {
 
 .popup {
     background-color: var(--contra);
-    position: absolute;
-    bottom: 10px;
+    position: fixed;
+    top: 8px;
     padding: 1em;
     border-radius: 0.2em;
 }

@@ -10,6 +10,9 @@ const app = document.querySelector("#app");
 // };
 
 
+
+
+
 function add_item_with_name(name, to_list) {
     const elem = document.createElement("li");
 
@@ -26,6 +29,20 @@ function add_item_with_name(name, to_list) {
     del_button.onclick = e => {
 	elem.remove();
 	save_items();
+	const popup = document.createElement("div");
+	popup.classList.add("popup");
+	popup.innerText = 'Element "' + elem.textContent + '" removed. UNDO? ⎌';
+	app.appendChild(popup);
+	const tmr = setTimeout(() => {
+	    popup.remove();
+	    clearTimeout(tmr);
+	}, 10000);
+	popup.onclick = e => {
+	    add_item_with_name(name, to_list);
+	    popup.remove();
+	    clearTimeout(tmr);
+	    save_items();
+	}
     }
 
     elem.appendChild(del_button);

@@ -1,4 +1,4 @@
-const CACHE = "shoppin-v10";
+const CACHE = "shoppin-v11";
 const FILES = ["./", "index.html", "main.js", "style.css",
                "manifest.json", "icon-192.png", "icon-512.png"];
 
